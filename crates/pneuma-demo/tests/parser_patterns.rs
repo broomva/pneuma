@@ -54,7 +54,7 @@ fn delete_has_no_payload_slots() {
     let r = ActRegistry::canonical();
     let parsed = parse_utterance("delete", &r).unwrap();
     assert_eq!(parsed.act_id.as_str(), "file.delete");
-    assert!(parsed.payload_slots.is_empty());
+    assert_eq!(parsed.payload_slots, []);
 }
 
 #[test]
@@ -69,7 +69,7 @@ fn open_has_no_payload_slots() {
     let r = ActRegistry::canonical();
     let parsed = parse_utterance("open", &r).unwrap();
     assert_eq!(parsed.act_id.as_str(), "file.open");
-    assert!(parsed.payload_slots.is_empty());
+    assert_eq!(parsed.payload_slots, []);
 }
 
 #[test]
